@@ -6,7 +6,7 @@ from sqlalchemy.engine import Engine
 from adhoc.connectors.base import QueryResult 
 from adhoc.core.exceptions import (
     DatabaseConnectionError,
-    MetadataError,
+    MetaDataError,
     QueryExecutionError
 )
 
@@ -117,7 +117,7 @@ class PostgresConnector:
                 "schemas": schemas,
             }
         except Exception as exc:
-            raise MetadataError(
+            raise MetaDataError(
                 f"PostgreSQL schema discovery failed: {exc}"
             ) from exc
         

@@ -42,8 +42,8 @@ class ForeignKeyMetadata:
 class TableMetadata:
     name: str 
     schema_name: str 
-    columnns: list[ColumnMetadata] = field(default_factory=list)
-    primary_keys: list[str] = field(default_factory=list)
+    columns: list[ColumnMetadata] = field(default_factory=list)
+    primary_key: list[str] = field(default_factory=list)
     foreign_keys: list[ForeignKeyMetadata] = field(default_factory=list)
 
     @classmethod

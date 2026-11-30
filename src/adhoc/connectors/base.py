@@ -1,7 +1,7 @@
 from dataclasses import dataclass 
-from typing import Any, Protocol
+from typing import Any, Protocol 
 
-@dataclass
+@dataclass 
 class QueryResult:
     """
     Descr: Standardized result returned by every database connector
@@ -9,31 +9,31 @@ class QueryResult:
     columns: list[str]
     rows: list[dict[str, Any]]
     row_count: int 
-    
+    truncated: bool = False
+
 class DatabaseConnector(Protocol):
     """
-    Descr: Contract that all database connectors must implement
-           
-           Implementations can use different database drivers, but must expose the same interface 
+    Descr: Contract that all database connectors must implement. 
+           Implementations can use different database drivers, but MUST expose the same interface
     """
-    
-    @property
+
+    @property 
     def dialect(self) -> str:
         """Return the SQL dialect used by the database"""
+        ...
 
     def connect(self) -> None:
-        """Establish or initialize the database connection"""
-        
+        """Establish or initialize the database connections"""
+        ...
+
     def get_schema(self) -> dict[str, Any]:
         """Discover the database schema"""
-        
-    def execute(
-        self,
-        query: str,
-        parameters: dict[str, Any] | None = None
-    ) -> QueryResult:
-        """Execute SQL and return a standardized result."""
-        
+        ...
+
+    def execute(self, query: str, parameters: dict[str, Any] | None = None) -> QueryResult:
+        """Execute SQL and return a standardized result"""
+        ...
+
     def close(self) -> None:
         """Release database resources."""
-    
+        ...
