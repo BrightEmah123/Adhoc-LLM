@@ -30,7 +30,7 @@ class LLMProvider(ABC):
         messages.append(HumanMessage(content=prompt))
         
         try:
-            response = self._model.invoke(messages)
+            response = self.model.invoke(messages)
             return self._extract_text(response.content)
             
         except LLMProviderError:

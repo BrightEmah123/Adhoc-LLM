@@ -6,4 +6,7 @@ dependencies = [
     "psycopg[binary]",
     "duckdb",
     "duckdb-engine",
+    "langchain-core",
+    "langchain-ollama",
+    "langchain-google-genai"
 ]

@@ -3,9 +3,9 @@ from dataclasses import dataclass, field
 
 from adhoc.core.exceptions import ConfigurationError
 
-@daataclass(frozen=True)
+@dataclass(frozen=True)
 class LLMConfig:
-    provide: str = "ollama"
+    provider: str = "ollama"
     model: str = "qwen2.5:3b"
     
     temperature: float = 0.0
