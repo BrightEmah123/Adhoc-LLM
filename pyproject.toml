@@ -1,0 +1,12 @@
+dependencies = [
+    "pydantic",
+    "pydantic-settings",
+    "python-dotenv",
+    "sqlalchemy",
+    "psycopg[binary]",
+    "duckdb",
+    "duckdb-engine",
+    "langchain-core",
+    "langchain-ollama",
+    "langchain-google-genai"
+]
